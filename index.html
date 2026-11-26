@@ -7,8 +7,8 @@
   <meta name="description" content="Илья Маник: Senior QA Engineer, обучение тестированию в Санкт-Петербурге, разработка сайтов, занятия Вин Чун и подбор мобильных тарифов.">
   <meta name="author" content="Илья Маник">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#f8f8f9">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#202020">
+  <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Илья Маник">
   <meta property="og:locale" content="ru_RU">
@@ -37,6 +37,8 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="stylesheet" href="assets/pages.css?v=20261015-bots">
+  <link rel="stylesheet" href="assets/portfolio.css">
+  <script src="assets/portfolio.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -74,48 +76,48 @@
   }
   </script>
 </head>
-<body>
+<body class="portfolio-home">
   <a class="skip-link" href="#content">К содержанию</a>
 
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Илья Маник — главная">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span>Илья Маник</span>
-    </a>
+  <header class="site-header portfolio-header">
+    <a class="brand" href="index.html" aria-label="Илья Маник — главная">Илья Маник.</a>
     <nav class="primary-nav" aria-label="Основная навигация">
       <a href="index.html" aria-current="page">Главная</a>
-      <a href="#services">Чем могу помочь</a>
+      <a href="#services">Услуги</a>
+      <a href="websites/index.html">Проекты</a>
       <a href="requisites/index.html">Реквизиты ИП</a>
-      <a href="websites/index.html">Сайты</a>
       <a href="contacts/index.html">Контакты</a>
     </nav>
+    <a class="portfolio-cta" href="contacts/index.html">Обсудить проект</a>
   </header>
 
   <main id="content">
-    <section class="hero-grid hero-grid--home" aria-labelledby="home-title">
-      <div class="hero-index" aria-hidden="true">ilya manik / 2026</div>
-
-      <div class="hero-copy reveal">
-        <p class="eyebrow">Проекты · разработка · практика</p>
-        <h1 id="home-title">Илья Маник</h1>
-        <p class="hero-lead">
-          Создаю сайты и ботов для бизнеса, веду проекты в IT и занятия Вин Чун. Всё важное — в нескольких разделах.
-        </p>
-        <div class="hero-actions" aria-label="Основные действия">
-          <a class="button button--primary" href="contacts/index.html">Связаться</a>
-          <a class="button button--secondary" href="requisites/index.html">Реквизиты ИП</a>
-        </div>
+    <section class="portfolio-hero" aria-labelledby="home-title">
+      <div class="portfolio-portrait">
+        <img src="assets/portfolio-portrait.webp" alt="Илья Маник, чёрно-белый портрет" width="360" height="450" fetchpriority="high">
+        <p class="portfolio-role"><span aria-hidden="true"></span>Senior QA<br>Engineer</p>
+        <p class="portfolio-tagline">Создаю цифровые решения<br>для людей и бизнеса</p>
       </div>
-
-      <aside class="contact-panel reveal" aria-labelledby="quick-contact-title">
-        <p class="eyebrow" id="quick-contact-title">Связаться напрямую</p>
-        <ul class="link-list">
-          <li><a href="tel:+79657776696">+7 (965) 777-66-96</a></li>
-          <li><a href="https://telegram.me/Ilya_Manik">Telegram</a></li>
-          <li><a href="https://wa.me/79657776696">WhatsApp</a></li>
-          <li><a href="https://max.ru/u/f9LHodD0cOIr6SWOKoVF8ZLhLj--lCubLwOrhqgnmdqae86Pb-1wqbDugKQ">MAX</a></li>
-        </ul>
-      </aside>
+      <div class="portfolio-main">
+        <div class="portfolio-intro">
+          <p class="portfolio-greeting">Привет! Рад знакомству. Я —</p>
+          <h1 id="home-title">Илья Маник</h1>
+          <p class="portfolio-description">Создаю сайты и ботов для бизнеса, веду проекты в IT и занятия Вин Чун. Помогаю осваивать тестирование и превращать идеи в работающие цифровые продукты.</p>
+        </div>
+        <section class="portfolio-gallery" aria-labelledby="latest-title">
+          <div class="portfolio-gallery-head"><h2 id="latest-title">Последние проекты</h2><a href="websites/index.html">Все проекты</a></div>
+          <div class="portfolio-track" id="portfolio-track" tabindex="0" aria-label="Примеры работ">
+              <a class="portfolio-shot" href="https://www.wingchunspb.ru/" target="_blank" rel="noopener"><img src="assets/project-wingchun.webp" alt="Федерация Вин Чун" width="800" height="500"><span>Федерация Вин Чун</span></a>
+              <a class="portfolio-shot" href="https://clearmental.ru/" target="_blank" rel="noopener"><img src="assets/project-psychologist.webp" alt="Психолог Анастасия" width="800" height="500"><span>Психолог Анастасия</span></a>
+              <a class="portfolio-shot" href="darya/"><img src="assets/project-invitation.webp" alt="Приглашение на праздник" width="800" height="500"><span>Приглашение на праздник</span></a>
+              <a class="portfolio-shot" href="https://www.дома-бобры.рф/" target="_blank" rel="noopener"><img src="assets/project-card.webp" alt="Онлайн-визитка Бобры" width="800" height="500"><span>Онлайн-визитка Бобры</span></a>
+          </div>
+          <div class="portfolio-controls" aria-label="Управление каруселью">
+            <button type="button" data-slide="-1" aria-label="Предыдущий проект" aria-controls="portfolio-track"><svg viewBox="0 0 32 24" fill="none" aria-hidden="true"><path d="M30 12H3m0 0 9-9M3 12l9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" data-slide="1" aria-label="Следующий проект" aria-controls="portfolio-track"><svg viewBox="0 0 32 24" fill="none" aria-hidden="true"><path d="M2 12h27m0 0-9-9m9 9-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </section>
+      </div>
     </section>
 
     <section class="direction-list" id="services" aria-labelledby="directions-title">
@@ -136,7 +138,7 @@
           </a>
         </article>
         <article>
-          <a href="/bots-lab/">
+          <a href="bots-lab/">
             <span>Боты для бизнеса</span>
             <p>Разрабатываю ботов для приёма заявок, записи клиентов, ответов на частые вопросы и автоматизации рутинных задач. Сценарий и функции — под ваш бизнес.</p>
           </a>
@@ -251,6 +253,15 @@
         <div class="hero-actions">
           <a class="button button--primary" href="contacts/index.html">Открыть контакты</a>
         </div>
+        <aside class="contact-panel reveal" aria-labelledby="quick-contact-title">
+        <p class="eyebrow" id="quick-contact-title">Связаться напрямую</p>
+        <ul class="link-list">
+          <li><a href="tel:+79657776696">+7 (965) 777-66-96</a></li>
+          <li><a href="https://telegram.me/Ilya_Manik">Telegram</a></li>
+          <li><a href="https://wa.me/79657776696">WhatsApp</a></li>
+          <li><a href="https://max.ru/u/f9LHodD0cOIr6SWOKoVF8ZLhLj--lCubLwOrhqgnmdqae86Pb-1wqbDugKQ">MAX</a></li>
+        </ul>
+      </aside>
       </div>
     </section>
   </main>
@@ -258,7 +269,7 @@
   <footer class="site-footer">
     <span>Илья Маник</span>
     <span>2026</span>
-    <a href="/recipes/">Книга рецептов</a>
+    <a href="recipes/">Книга рецептов</a>
     <a href="contacts/index.html">Контакты</a>
   </footer>
 </body>
