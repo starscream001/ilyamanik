@@ -159,7 +159,7 @@
   border: 0;
   border-radius: var(--radius-large);
   padding-inline: clamp(1.5rem, 5vw, 4.5rem);
-  background: var(--ink);
+  background: var(--panel-dark);
 }
 
 .contacts-section h2,
@@ -294,14 +294,14 @@
 
 .copy-button:hover {
   border-color: var(--ink);
-  background: var(--ink);
+  background: var(--panel-dark);
   color: #fff;
 }
 
 .copy-button[data-state="copied"] {
   border-color: var(--success);
   background: var(--success);
-  color: #fff;
+  color: var(--accent-ink);
 }
 
 .copy-status {
@@ -409,7 +409,7 @@
 
 .contact-view-control#contact-personal:checked ~ .contact-hero label[for="contact-personal"],
 .contact-view-control#contact-wing:checked ~ .contact-hero label[for="contact-wing"] {
-  color: #fff;
+  color: var(--accent-ink);
 }
 
 .contact-view-control#contact-personal:focus-visible ~ .contact-hero label[for="contact-personal"],
@@ -484,7 +484,7 @@
   grid-column: 1 / -1;
   min-height: 12rem;
   border-color: var(--ink);
-  background: var(--ink);
+  background: var(--panel-dark);
   color: #fff;
 }
 
@@ -601,7 +601,7 @@
   gap: 1rem;
   border-radius: var(--radius-large);
   padding: clamp(1.5rem, 3vw, 2rem);
-  background: var(--ink);
+  background: var(--panel-dark);
   color: #fff;
 }
 
@@ -807,7 +807,7 @@
   display: grid;
   align-content: space-between;
   gap: 2rem;
-  background: var(--ink);
+  background: var(--panel-dark);
   color: #fff;
 }
 
@@ -1104,11 +1104,11 @@
 }
 
 .price-card--invitation {
-  background: #fff3cf;
+  background: #332f26;
 }
 
 .price-card--business-card {
-  background: #eaf2ff;
+  background: #263139;
 }
 
 .hosting-note {
@@ -1202,7 +1202,7 @@
 .quote-panel {
   border-radius: var(--radius-large);
   padding: clamp(1.5rem, 4vw, 3rem);
-  background: var(--ink);
+  background: var(--panel-dark);
   color: #fff;
 }
 
@@ -1325,7 +1325,7 @@
 }
 
 .notice-card--dark {
-  background: var(--ink);
+  background: var(--panel-dark);
   color: #fff;
 }
 
@@ -1480,7 +1480,7 @@
   gap: 1.5rem;
   border-radius: var(--radius);
   padding: clamp(1.2rem, 2.5vw, 1.8rem);
-  background: var(--ink);
+  background: var(--panel-dark);
   color: #fff;
 }
 
