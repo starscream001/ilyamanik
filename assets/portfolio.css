@@ -20,7 +20,6 @@
 .portfolio-tagline::before {content:"";position:absolute;left:0;top:.74em;width:1.1rem;height:3px;background:var(--accent);}
 .portfolio-main {min-width:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(4rem,12vh,10rem) 0 1.5rem clamp(1rem,2.1vw,2rem);}
 .portfolio-intro {padding-right:var(--space-page);max-width:48rem;}
-.portfolio-greeting {font-size:clamp(1rem,1.35vw,1.3rem);font-weight:650;letter-spacing:.015em;margin-bottom:1rem;}
 .portfolio-intro h1 {color:var(--accent);font-weight:800;letter-spacing:-.045em;font-size:clamp(3.4rem,6.6vw,7rem);line-height:1.04;margin-bottom:1.2rem;max-width:none;text-wrap:wrap;}
 .portfolio-description {color:var(--ink-muted);font-size:clamp(1rem,1.27vw,1.2rem);line-height:1.8;letter-spacing:.012em;max-width:39rem;}
 .portfolio-gallery {margin-top:clamp(3rem,8vh,8rem);min-width:0;}
