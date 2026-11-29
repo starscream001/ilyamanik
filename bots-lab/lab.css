@@ -12,3 +12,20 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 
 [hidden]{display:none!important}
+
+
+/* Neutral glass cards on the selector only; retain the distinct demo themes. */
+.hub .concept-card {
+  padding: clamp(.75rem, 1.5vw, 1.25rem);
+  border: 1px solid rgba(32,33,30,.14);
+  border-radius: 1.1rem;
+  background: linear-gradient(145deg, rgba(255,255,255,.72), rgba(255,255,255,.18));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 8px 24px rgba(32,33,30,.06);
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.hub .concept-card .concept-preview { border-radius: .65rem; overflow: hidden; }
+.hub .concept-card:hover, .hub .concept-card:focus-visible {
+  border-color: rgba(32,33,30,.36);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 10px 26px rgba(32,33,30,.10);
+}
+@media(prefers-reduced-motion:reduce) { .hub .concept-card { transition: none; } }
