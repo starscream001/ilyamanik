@@ -1684,7 +1684,7 @@
   .price-card, .notice-card, .official-summary, .contact-location,
   .page-hero.contact-hero, .contacts-section, .contact-panel) {
   /* Single shared treatment; layout, spacing and semantics remain local. */
-  --glass-base: var(--surface);
+  --glass-base: rgba(31,32,34,.65);
 }
 .direction-rows a, .project-card, .case-card, .info-card, .step-card,
 .fact-card, .channel-card, .tariff-card, .choice-card, .salary-card,
@@ -1699,7 +1699,7 @@
 }
 .content-hero__aside, .quote-panel, .offer-strip, .notice-card--dark,
 .contact-link--primary, .contacts-section, .contact-panel {
-  --glass-base: var(--panel-dark);
+  --glass-base: rgba(23,24,26,.82);
 }
 .tariff-card--featured {
   border-color: var(--accent);
@@ -1721,4 +1721,22 @@
 }
 @media(prefers-reduced-motion: reduce) {
   .direction-rows a:hover, .contact-link:hover { transform: none; }
+}
+
+/* Blur is limited to individual surfaces to avoid expensive nested layers. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .direction-rows a, .case-card, .info-card, .step-card, .fact-card,
+  .channel-card, .tariff-card, .choice-card, .salary-card,
+  .course-summary > div, .contact-link, .contact-note {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+@media(max-width: 580px) {
+  .device-table tr {
+    background: var(--glass-surface), var(--surface);
+    border-color: var(--glass-border);
+    border-radius: var(--glass-radius);
+    box-shadow: var(--glass-shadow);
+  }
 }
