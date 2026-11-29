@@ -14,7 +14,10 @@
   max-height: 100%;
   margin: auto;
   object-fit: contain;
-  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image:
+    linear-gradient(to right, transparent, rgb(0 0 0 / .5) 6%, black 16%, black 84%, rgb(0 0 0 / .5) 94%, transparent),
+    linear-gradient(to bottom, transparent, rgb(0 0 0 / .5) 3%, black 8%, black 76%, rgb(0 0 0 / .5) 90%, transparent);
+  mask-composite: intersect;
 }
 .portfolio-tagline {position:absolute;bottom:2.25rem;left:var(--space-page);font-size:clamp(1.25rem,1.8vw,1.7rem);font-weight:800;line-height:1.5;padding-left:1.85rem;text-shadow:0 1px 12px #202020;}
 .portfolio-tagline::before {content:"";position:absolute;left:0;top:.74em;width:1.1rem;height:3px;background:var(--accent);}
