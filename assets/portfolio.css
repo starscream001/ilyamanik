@@ -73,11 +73,11 @@
 .portfolio-home .direction-rows--services::before {
   inset: -2.2rem -.8rem;
   background:
-    radial-gradient(circle at 32% 22%, #80f1da 0%, #698cfa 49%, #8055e1 72%, transparent 73%) 90% 0% / 13rem 13rem no-repeat,
-    radial-gradient(circle at 28% 28%, #7c91ff 0%, #7553e7 52%, #d071b0 72%, transparent 73%) 8% 2% / 9rem 9rem no-repeat,
-    radial-gradient(circle at 28% 22%, #8373f5 0%, #587fef 50%, #77dfd4 72%, transparent 73%) 2% 97% / 14rem 14rem no-repeat,
-    radial-gradient(circle at 30% 22%, #b799ff 0%, #8355de 55%, transparent 73%) 58% 55% / 7rem 7rem no-repeat,
-    radial-gradient(circle at 29% 20%, #8b73ed 0%, #648ced 49%, #76ead6 72%, transparent 73%) 95% 99% / 8rem 8rem no-repeat;
+    radial-gradient(circle closest-side at center, #80f1da 0%, #698cfa 49%, #8055e1 98%, transparent 100%) 90% 0% / 13rem 13rem no-repeat,
+    radial-gradient(circle closest-side at center, #7c91ff 0%, #7553e7 52%, #d071b0 98%, transparent 100%) 8% 2% / 9rem 9rem no-repeat,
+    radial-gradient(circle closest-side at center, #8373f5 0%, #587fef 50%, #77dfd4 98%, transparent 100%) 2% 97% / 14rem 14rem no-repeat,
+    radial-gradient(circle closest-side at center, #b799ff 0%, #8355de 78%, transparent 100%) 58% 55% / 7rem 7rem no-repeat,
+    radial-gradient(circle closest-side at center, #8b73ed 0%, #648ced 49%, #76ead6 98%, transparent 100%) 95% 99% / 8rem 8rem no-repeat;
   opacity: .9;
 }
 .portfolio-home .direction-rows--services::after {
@@ -96,6 +96,19 @@
   backdrop-filter: blur(19px) saturate(135%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.15), inset 0 -1px 0 rgba(112,104,231,.2), 0 12px 32px rgba(0,0,0,.21);
   transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.portfolio-home .direction-rows--services a::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, #ffffff80, #a9e5dc55 42%, #8b83fa80 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
 }
 .portfolio-home .direction-rows--services a p { color: #d4d7df; }
 .portfolio-home .direction-rows--services a::after { color: #8ee7e0; }
