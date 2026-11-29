@@ -1667,3 +1667,58 @@
     border-bottom: 0;
   }
 }
+
+
+/* Neutral frosted surfaces, shared across the portfolio. No colored backlights. */
+:root {
+  --glass-surface: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.018) 62%, rgba(0,0,0,.10));
+  --glass-border: rgba(255,255,255,.16);
+  --glass-radius: 1.1rem;
+  --glass-shadow: inset 0 1px 0 rgba(255,255,255,.065), 0 8px 24px rgba(0,0,0,.14);
+  --glass-hover-border: rgba(255,255,255,.32);
+}
+:where(.direction-rows a, .project-card, .case-card, .info-card, .step-card,
+  .fact-card, .channel-card, .tariff-card, .choice-card, .salary-card,
+  .course-summary > div, .contact-link, .contact-note, .compact-facts,
+  .external-panel, .content-hero__aside, .quote-panel, .offer-strip,
+  .price-card, .notice-card, .official-summary, .contact-location,
+  .page-hero.contact-hero, .contacts-section, .contact-panel) {
+  /* Single shared treatment; layout, spacing and semantics remain local. */
+  --glass-base: var(--surface);
+}
+.direction-rows a, .project-card, .case-card, .info-card, .step-card,
+.fact-card, .channel-card, .tariff-card, .choice-card, .salary-card,
+.course-summary > div, .contact-link, .contact-note, .compact-facts,
+.external-panel, .content-hero__aside, .quote-panel, .offer-strip,
+.price-card, .notice-card, .official-summary, .contact-location,
+.page-hero.contact-hero, .contacts-section, .contact-panel {
+  background: var(--glass-surface), var(--glass-base, var(--surface));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  box-shadow: var(--glass-shadow);
+}
+.content-hero__aside, .quote-panel, .offer-strip, .notice-card--dark,
+.contact-link--primary, .contacts-section, .contact-panel {
+  --glass-base: var(--panel-dark);
+}
+.tariff-card--featured {
+  border-color: var(--accent);
+  box-shadow: var(--glass-shadow), inset 0 0 0 1px var(--accent);
+}
+.price-card strong, .official-summary strong { color: var(--ink); }
+.direction-rows a:hover, .contact-link:hover, .channel-card:hover {
+  background: linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.035)), var(--glass-base, var(--surface));
+  border-color: var(--glass-hover-border);
+}
+.contact-link--primary:hover { color: #fff; }
+@media(min-width: 581px) {
+  .device-table-wrap {
+    background: var(--glass-surface), var(--surface);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--glass-radius);
+    box-shadow: var(--glass-shadow);
+  }
+}
+@media(prefers-reduced-motion: reduce) {
+  .direction-rows a:hover, .contact-link:hover { transform: none; }
+}
