@@ -1,0 +1,79 @@
+name: Portfolio visual check
+on:
+  push:
+    branches: ['feature/glass-services']
+    paths: ['.github/workflows/portfolio-visual.yml', 'assets/work-carousel.js', 'assets/work-carousel.css']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  visual:
+    if: github.ref == 'refs/heads/feature/glass-services'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/portfolio-check" playwright
+          "$RUNNER_TEMP/portfolio-check/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Check carousel and capture FAM
+        env:
+          NODE_PATH: ${{ runner.temp }}/portfolio-check/node_modules
+        run: |
+          mkdir -p /tmp/portfolio-visual
+          python3 -m http.server 8000 > /tmp/portfolio-server.log 2>&1 &
+          node <<'JS'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch();
+            try {
+              const fam = await browser.newPage({viewport:{width:1440,height:900}, reducedMotion:'reduce',deviceScaleFactor:1});
+              const response = await fam.goto('https://fambmw.ru/',{waitUntil:'domcontentloaded',timeout:45000});
+              assert.ok(response.ok(),'FAM HTTP error');
+              await fam.locator('h1').filter({hasText:/Свои люди|Свои BMW/i}).waitFor({timeout:20000});
+              await fam.evaluate(async()=>{await document.fonts.ready; document.querySelectorAll('video').forEach(v=>v.pause());});
+              await fam.screenshot({path:'assets/project-fam.jpg',type:'jpeg',quality:82,animations:'disabled'});
+              await fam.close();
+              for(const width of [1440,390]){
+                const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce',isMobile:width===390,hasTouch:width===390});
+                const errors=[];page.on('pageerror',e=>errors.push(e.message));
+                for(const path of ['','websites/']){
+                  await page.goto('http://127.0.0.1:8000/'+path);
+                  const carousel=page.locator('[data-work-carousel]');
+                  await carousel.waitFor();
+                  await carousel.scrollIntoViewIfNeeded();
+                  assert.equal(await carousel.locator('.work-slide:not([aria-hidden])').count(),5);
+                  assert.equal(await carousel.locator('.work-slide[aria-hidden]').count(),5);
+                  const viewport=carousel.locator('.work-viewport');
+                  assert.ok(await viewport.evaluate(el=>el.scrollWidth>el.clientWidth));
+                  const before=await viewport.evaluate(el=>el.scrollLeft);
+                  await carousel.locator('[data-work-step="1"]').click();
+                  assert.notEqual(await viewport.evaluate(el=>el.scrollLeft),before);
+                  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Page overflow at '+width);
+                  assert.equal(await carousel.locator('.work-slide:not([aria-hidden]) img').evaluateAll(async imgs=>{for(const im of imgs){im.loading='eager';try{await im.decode()}catch{} }return imgs.filter(im=>im.naturalWidth===0).length}),0);
+                  await page.screenshot({path:'/tmp/portfolio-visual/'+(path?'projects':'home')+'-'+width+'.png',fullPage:true,animations:'disabled'});
+                }
+                assert.deepEqual(errors,[]);
+                await page.close();
+              }
+            } finally {await browser.close();}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-visual-check
+          path: /tmp/portfolio-visual
+      - name: Commit verified FAM screenshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/project-fam.jpg
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh FAM portfolio screenshot"
+          git push origin HEAD:refs/heads/feature/glass-services
