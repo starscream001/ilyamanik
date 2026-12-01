@@ -38,7 +38,8 @@
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="stylesheet" href="assets/pages.css?v=20261015-bots">
   <link rel="stylesheet" href="assets/portfolio.css?v=20261129-portrait-top">
-  <script src="assets/portfolio.js" defer></script>
+  <link rel="stylesheet" href="assets/work-carousel.css?v=1">
+  <script src="assets/work-carousel.js?v=1" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -103,16 +104,38 @@
         </div>
         <section class="portfolio-gallery" id="websites" aria-labelledby="latest-title">
           <div class="portfolio-gallery-head"><h2 id="latest-title">Последние проекты</h2><a href="websites/index.html#projects">Все проекты</a></div>
-          <div class="portfolio-track" id="portfolio-track" tabindex="0" aria-label="Примеры работ">
-              <a class="portfolio-shot" href="https://www.wingchunspb.ru/" target="_blank" rel="noopener"><img src="assets/project-wingchun.webp" alt="" width="800" height="500"><span>Федерация Вин Чун</span></a>
-              <a class="portfolio-shot" href="https://clearmental.ru/" target="_blank" rel="noopener"><img src="assets/project-psychologist.webp" alt="" width="800" height="500"><span>Психолог Анастасия</span></a>
-              <a class="portfolio-shot" href="darya/"><img src="assets/project-invitation.webp" alt="" width="800" height="500"><span>Приглашение на праздник</span></a>
-              <a class="portfolio-shot" href="https://www.дома-бобры.рф/" target="_blank" rel="noopener"><img src="assets/project-card.webp" alt="" width="800" height="500"><span>Онлайн-визитка Бобры</span></a>
-          </div>
-          <div class="portfolio-controls" hidden aria-label="Управление каруселью">
-            <button type="button" data-slide="-1" aria-label="Предыдущий проект" aria-controls="portfolio-track"><svg viewBox="0 0 32 24" fill="none" aria-hidden="true"><path d="M30 12H3m0 0 9-9M3 12l9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button type="button" data-slide="1" aria-label="Следующий проект" aria-controls="portfolio-track"><svg viewBox="0 0 32 24" fill="none" aria-hidden="true"><path d="M2 12h27m0 0-9-9m9 9-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          </div>
+          <div class="work-carousel" data-work-carousel role="region" aria-label="Карусель проектов">
+  <div class="work-viewport" id="portfolio-track" tabindex="0" aria-label="Примеры работ, используйте стрелки для прокрутки">
+    <div class="work-track">
+      <a class="work-slide" href="https://fambmw.ru/" target="_blank" rel="noopener">
+        <div class="work-image"><img src="assets/project-fam.jpg" alt="Обложка FAM" width="800" height="500" loading="lazy" draggable="false"></div>
+        <div class="work-caption"><h3>FAM — BMW-клуб</h3><p>Клубные встречи, новости и сообщество BMW.</p><div class="work-meta"><strong>По задаче</strong><span aria-hidden="true">Открыть ↗</span></div></div>
+      </a>
+      <a class="work-slide" href="https://www.wingchunspb.ru/" target="_blank" rel="noopener">
+        <div class="work-image"><img src="assets/project-wingchun.webp" alt="Скриншот сайта Федерации Вин Чун" width="800" height="500" loading="lazy" draggable="false"></div>
+        <div class="work-caption"><h3>Федерация Вин Чун</h3><p>Залы, расписание, инструкторы и новости.</p><div class="work-meta"><strong>По задаче</strong><span aria-hidden="true">Открыть ↗</span></div></div>
+      </a>
+      <a class="work-slide" href="https://clearmental.ru/" target="_blank" rel="noopener">
+        <div class="work-image"><img src="assets/project-psychologist.webp" alt="Скриншот сайта психолога" width="800" height="500" loading="lazy" draggable="false"></div>
+        <div class="work-caption"><h3>Психолог Анастасия</h3><p>Услуги, образование, отзывы и запись.</p><div class="work-meta"><strong>По задаче</strong><span aria-hidden="true">Открыть ↗</span></div></div>
+      </a>
+      <a class="work-slide" href="darya/">
+        <div class="work-image"><img src="assets/project-invitation.webp" alt="Скриншот приглашения" width="800" height="500" loading="lazy" draggable="false"></div>
+        <div class="work-caption"><h3>Приглашение на праздник</h3><p>Дата, программа, карта и ответ гостей.</p><div class="work-meta"><strong>1 000 ₽</strong><span aria-hidden="true">Открыть ↗</span></div></div>
+      </a>
+      <a class="work-slide" href="https://www.дома-бобры.рф/" target="_blank" rel="noopener">
+        <div class="work-image"><img src="assets/project-card.webp" alt="Скриншот визитки Бобры" width="800" height="500" loading="lazy" draggable="false"></div>
+        <div class="work-caption"><h3>Онлайн-визитка Бобры</h3><p>Контакты и ссылки на одной странице.</p><div class="work-meta"><strong>1 000 ₽</strong><span aria-hidden="true">Открыть ↗</span></div></div>
+      </a>
+    </div>
+  </div>
+  <div class="work-controls" hidden>
+    <button type="button" data-work-step="-1" aria-label="Предыдущий проект" aria-controls="portfolio-track">←</button>
+    <button type="button" data-work-step="1" aria-label="Следующий проект" aria-controls="portfolio-track">→</button>
+    <button type="button" data-work-pause aria-pressed="false" aria-controls="portfolio-track">Пауза</button>
+    <span class="work-hint">Листайте проекты</span>
+  </div>
+</div>
         </section>
       </div>
     </section>

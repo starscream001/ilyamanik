@@ -7,8 +7,8 @@
   <meta name="description" content="Разработка быстрых адаптивных сайтов в Санкт-Петербурге: онлайн-визитки и приглашения за 1 000 ₽, лендинги и сайты специалистов. Простой сайт — от 5 000 ₽.">
   <meta name="author" content="Илья Маник">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#f8f8f9">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#1f2022">
+  <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Илья Маник">
   <meta property="og:locale" content="ru_RU">
@@ -37,6 +37,8 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/styles.css">
   <link rel="stylesheet" href="../assets/pages.css">
+  <link rel="stylesheet" href="../assets/work-carousel.css?v=1">
+  <script src="../assets/work-carousel.js?v=1" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -100,84 +102,39 @@
         <h2 id="projects-title">Избранные проекты</h2>
       </div>
       <div class="content-section__body">
-        <p class="large-text">Четыре разных по характеру проекта: сайт организации, страница специалиста, приглашение на праздник и компактная онлайн-визитка.</p>
-        <div class="case-grid case-grid--four">
-          <article class="case-card">
-            <a class="case-card__visual" href="https://www.wingchunspb.ru/" target="_blank" rel="noopener" aria-label="Открыть сайт Федерации Вин Чун">
-              <img src="../assets/project-wingchun.webp" alt="Главная страница сайта Федерации Вин Чун" width="800" height="500">
-            </a>
-            <div class="case-card__body">
-              <span>Федерация · расписание · новости</span>
-              <h3>Вин Чун СПб и ЛО</h3>
-              <p>Сайт Федерации Вин Чун России: знакомство со школой, залы, расписание, инструкторы и события.</p>
-              <div class="tag-list" aria-label="Особенности проекта">
-                <span class="tag">адаптивный</span>
-                <span class="tag">многостраничный</span>
-              </div>
-              <div class="case-card__links">
-                <a href="https://www.wingchunspb.ru/" target="_blank" rel="noopener">Открыть сайт ↗</a>
-                <a href="https://github.com/starscream001/IWCO" target="_blank" rel="noopener">GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="case-card case-card--psychology">
-            <a class="case-card__visual" href="https://clearmental.ru/" target="_blank" rel="noopener" aria-label="Открыть сайт психолога Анастасии">
-              <img src="../assets/project-psychologist.webp" alt="Главная страница сайта психолога Анастасии" width="800" height="500">
-            </a>
-            <div class="case-card__body">
-              <span>Эксперт · доверие · запись</span>
-              <h3>Психолог Анастасия</h3>
-              <p>Спокойная подача частной практики: направления помощи, образование, отзывы, полезные материалы и запись.</p>
-              <div class="tag-list" aria-label="Особенности проекта">
-                <span class="tag">контентный</span>
-                <span class="tag">мобильный</span>
-              </div>
-              <div class="case-card__links">
-                <a href="https://clearmental.ru/" target="_blank" rel="noopener">Открыть сайт ↗</a>
-                <a href="https://github.com/starscream001/psyholog_anastasia" target="_blank" rel="noopener">GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="case-card case-card--invitation">
-            <a class="case-card__visual" href="../darya/" aria-label="Открыть приглашение на праздник Дарьи">
-              <img src="../assets/project-invitation.webp" alt="Страница приглашения на день рождения Дарьи" width="800" height="500">
-            </a>
-            <div class="case-card__body">
-              <span>Событие · программа · маршрут</span>
-              <h3>Приглашение на праздник</h3>
-              <p>Персональная страница с датой, местом, программой, картой и удобным ответом для гостей.</p>
-              <p class="case-card__price">1 000 ₽</p>
-              <div class="tag-list" aria-label="Особенности проекта">
-                <span class="tag">готово для телефона</span>
-                <span class="tag">одна ссылка</span>
-              </div>
-              <div class="case-card__links">
-                <a href="../darya/">Посмотреть приглашение ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="case-card case-card--business-card">
-            <a class="case-card__visual" href="https://www.дома-бобры.рф/" target="_blank" rel="noopener" aria-label="Открыть реальную онлайн-визитку Бобры">
-              <img src="../assets/project-card.webp" alt="Пример онлайн-визитки Бобры" width="800" height="500">
-            </a>
-            <div class="case-card__body">
-              <span>Контакты · ссылки · один экран</span>
-              <h3>Онлайн-визитка</h3>
-              <p>Компактная персональная страница с логотипом, описанием, кнопками связи, соцсетями и главным действием.</p>
-              <p class="case-card__price">1 000 ₽</p>
-              <div class="tag-list" aria-label="Особенности проекта">
-                <span class="tag">хостинг бесплатно</span>
-                <span class="tag">помощь с доменом</span>
-              </div>
-              <div class="case-card__links">
-                <a href="https://www.дома-бобры.рф/" target="_blank" rel="noopener">Посмотреть визитку ↗</a>
-              </div>
-            </div>
-          </article>
-        </div>
+        <p class="large-text">Сайты организаций и специалистов, клубный сайт, приглашение и онлайн-визитка. Стоимость указана для аналогичных форматов; сложные проекты рассчитываются индивидуально.</p>
+        <div class="work-carousel" data-work-carousel role="region" aria-label="Карусель проектов">
+  <div class="work-viewport" id="projects-track" tabindex="0" aria-label="Примеры работ, используйте стрелки для прокрутки">
+    <div class="work-track">
+      <a class="work-slide" href="https://fambmw.ru/" target="_blank" rel="noopener">
+        <div class="work-image"><img src="../assets/project-fam.jpg" alt="Обложка FAM" width="800" height="500" loading="lazy" draggable="false"></div>
+        <div class="work-caption"><h3>FAM — BMW-клуб</h3><p>Клубные встречи, новости и сообщество BMW.</p><div class="work-meta"><strong>По задаче</strong><span aria-hidden="true">Открыть ↗</span></div></div>
+      </a>
+      <a class="work-slide" href="https://www.wingchunspb.ru/" target="_blank" rel="noopener">
+        <div class="work-image"><img src="../assets/project-wingchun.webp" alt="Скриншот сайта Федерации Вин Чун" width="800" height="500" loading="lazy" draggable="false"></div>
+        <div class="work-caption"><h3>Федерация Вин Чун</h3><p>Залы, расписание, инструкторы и новости.</p><div class="work-meta"><strong>По задаче</strong><span aria-hidden="true">Открыть ↗</span></div></div>
+      </a>
+      <a class="work-slide" href="https://clearmental.ru/" target="_blank" rel="noopener">
+        <div class="work-image"><img src="../assets/project-psychologist.webp" alt="Скриншот сайта психолога" width="800" height="500" loading="lazy" draggable="false"></div>
+        <div class="work-caption"><h3>Психолог Анастасия</h3><p>Услуги, образование, отзывы и запись.</p><div class="work-meta"><strong>По задаче</strong><span aria-hidden="true">Открыть ↗</span></div></div>
+      </a>
+      <a class="work-slide" href="../darya/">
+        <div class="work-image"><img src="../assets/project-invitation.webp" alt="Скриншот приглашения" width="800" height="500" loading="lazy" draggable="false"></div>
+        <div class="work-caption"><h3>Приглашение на праздник</h3><p>Дата, программа, карта и ответ гостей.</p><div class="work-meta"><strong>1 000 ₽</strong><span aria-hidden="true">Открыть ↗</span></div></div>
+      </a>
+      <a class="work-slide" href="https://www.дома-бобры.рф/" target="_blank" rel="noopener">
+        <div class="work-image"><img src="../assets/project-card.webp" alt="Скриншот визитки Бобры" width="800" height="500" loading="lazy" draggable="false"></div>
+        <div class="work-caption"><h3>Онлайн-визитка Бобры</h3><p>Контакты и ссылки на одной странице.</p><div class="work-meta"><strong>1 000 ₽</strong><span aria-hidden="true">Открыть ↗</span></div></div>
+      </a>
+    </div>
+  </div>
+  <div class="work-controls" hidden>
+    <button type="button" data-work-step="-1" aria-label="Предыдущий проект" aria-controls="projects-track">←</button>
+    <button type="button" data-work-step="1" aria-label="Следующий проект" aria-controls="projects-track">→</button>
+    <button type="button" data-work-pause aria-pressed="false" aria-controls="projects-track">Пауза</button>
+    <span class="work-hint">Листайте проекты</span>
+  </div>
+</div>
       </div>
     </section>
 
