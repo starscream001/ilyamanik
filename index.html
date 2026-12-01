@@ -38,8 +38,8 @@
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="stylesheet" href="assets/pages.css?v=20261015-bots">
   <link rel="stylesheet" href="assets/portfolio.css?v=20261129-portrait-top">
-  <link rel="stylesheet" href="assets/work-carousel.css?v=1">
-  <script src="assets/work-carousel.js?v=1" defer></script>
+  <link rel="stylesheet" href="assets/work-carousel.css?v=2">
+  <script src="assets/work-carousel.js?v=2" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -101,14 +101,23 @@
         <div class="portfolio-intro">
           <h1 id="home-title">Илья Маник</h1>
           <p class="portfolio-description">Делаю сайты и ботов для бизнеса. Преподаю тестирование и веду тренировки по Вин Чун.</p>
+          <div class="hero-actions"><a class="button button--primary" href="#websites">Смотреть мои работы</a></div>
         </div>
-        <section class="portfolio-gallery" id="websites" aria-labelledby="latest-title">
-          <div class="portfolio-gallery-head"><h2 id="latest-title">Последние проекты</h2><a href="websites/index.html#projects">Все проекты</a></div>
+        
+      </div>
+    </section>
+
+    <section class="portfolio-gallery" id="websites" aria-labelledby="latest-title">
+          <div class="portfolio-gallery-head"><div><p class="section-number">Портфолио / 05 работ</p><h2 id="latest-title">Сайты, которые я создаю</h2></div><a href="websites/index.html#projects">Все проекты</a></div>
+          <p class="work-lead">Готовые проекты с реальными скриншотами. Листайте галерею, чтобы посмотреть работы и стоимость аналогичного сайта.</p>
           <div class="work-carousel" data-work-carousel role="region" aria-label="Карусель проектов">
-  <div class="work-viewport" id="portfolio-track" tabindex="0" aria-label="Примеры работ, используйте стрелки для прокрутки">
+  <div class="work-stage">
+    <svg class="work-mask work-mask--top" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V50C1440 50 1200 100 720 100C240 100 0 50 0 50V0Z"/></svg>
+    <svg class="work-mask work-mask--bottom" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100H1440V50C1440 50 1200 0 720 0C240 0 0 50 0 50V100Z"/></svg>
+    <div class="work-viewport" id="portfolio-track" tabindex="0" aria-label="Примеры работ, используйте стрелки для прокрутки">
     <div class="work-track">
       <a class="work-slide" href="https://fambmw.ru/" target="_blank" rel="noopener">
-        <div class="work-image"><img src="assets/project-fam.jpg" alt="Обложка FAM" width="800" height="500" loading="lazy" draggable="false"></div>
+        <div class="work-image"><img src="assets/project-fam.jpg" alt="Скриншот главной страницы FAM BMW-клуба" width="800" height="500" loading="lazy" draggable="false"></div>
         <div class="work-caption"><h3>FAM — BMW-клуб</h3><p>Клубные встречи, новости и сообщество BMW.</p><div class="work-meta"><strong>По задаче</strong><span aria-hidden="true">Открыть ↗</span></div></div>
       </a>
       <a class="work-slide" href="https://www.wingchunspb.ru/" target="_blank" rel="noopener">
@@ -129,6 +138,7 @@
       </a>
     </div>
   </div>
+  </div>
   <div class="work-controls" hidden>
     <button type="button" data-work-step="-1" aria-label="Предыдущий проект" aria-controls="portfolio-track">←</button>
     <button type="button" data-work-step="1" aria-label="Следующий проект" aria-controls="portfolio-track">→</button>
@@ -137,8 +147,6 @@
   </div>
 </div>
         </section>
-      </div>
-    </section>
 
     <section class="direction-list" id="services" aria-labelledby="directions-title">
       <div class="section-heading">

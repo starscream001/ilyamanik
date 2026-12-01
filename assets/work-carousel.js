@@ -21,6 +21,7 @@
     root.addEventListener('pointerleave',()=>{hovering=false;});
     root.addEventListener('focusin',e=>{focused=true;const i=originals.indexOf(e.target);if(i>=0){const start=originals[i].offsetLeft-originals[0].offsetLeft; if(start<x||start+originals[i].offsetWidth>x+viewport.clientWidth){x=start;render();}}});
     root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget))focused=false;});
+    viewport.addEventListener('scroll',()=>{if(Math.abs(viewport.scrollLeft-x)>1&&!dragging){x=viewport.scrollLeft;holdUntil=performance.now()+3500;}},{passive:true});
     viewport.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1);}});
     viewport.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;pointer=e.pointerId;sx=previousX=e.clientX;sy=e.clientY;previousT=e.timeStamp;velocity=0;holdUntil=performance.now()+3500;});
     viewport.addEventListener('pointermove',e=>{if(e.pointerId!==pointer)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!dragging){if(Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)){pointer=null;return;}if(Math.abs(dx)<6)return;dragging=true;root.classList.add('is-dragging');viewport.setPointerCapture(e.pointerId);}
@@ -32,6 +33,6 @@
     viewport.addEventListener('dragstart',e=>e.preventDefault());
     viewport.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();x+=e.deltaX;holdUntil=performance.now()+3500;render();}},{passive:false});
     new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;},{threshold:.05}).observe(root);
-    const frame=t=>{const dt=lastFrame?Math.min(2.5,(t-lastFrame)/16.67):1;lastFrame=t;if(visible&&!document.hidden&&!dragging&&pointer===null&&period>0){if(Math.abs(velocity)>.1&&!reduced.matches){x+=velocity*dt;velocity*=Math.pow(.95,dt);render();}else if(!reduced.matches&&!userPaused&&!hovering&&!focused&&t>holdUntil){velocity=0;x+=.8*dt;render();}}requestAnimationFrame(frame);};requestAnimationFrame(frame);
+    const frame=t=>{const dt=lastFrame?Math.min(2.5,(t-lastFrame)/16.67):1;lastFrame=t;if(visible&&!document.hidden&&!dragging&&pointer===null&&period>0){if(Math.abs(velocity)>.1&&!reduced.matches&&!userPaused){x+=velocity*dt;velocity*=Math.pow(.95,dt);render();}else if(!reduced.matches&&!userPaused&&!hovering&&!focused&&t>holdUntil){velocity=0;x+=.8*dt;render();}}requestAnimationFrame(frame);};requestAnimationFrame(frame);
   });
 })();

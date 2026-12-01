@@ -37,8 +37,8 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/styles.css">
   <link rel="stylesheet" href="../assets/pages.css">
-  <link rel="stylesheet" href="../assets/work-carousel.css?v=1">
-  <script src="../assets/work-carousel.js?v=1" defer></script>
+  <link rel="stylesheet" href="../assets/work-carousel.css?v=2">
+  <script src="../assets/work-carousel.js?v=2" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -99,15 +99,18 @@
     <section class="content-section" id="projects" aria-labelledby="projects-title">
       <div class="content-section__heading">
         <p class="section-number">01 / Работы</p>
-        <h2 id="projects-title">Избранные проекты</h2>
+        <h2 id="projects-title">Сайты, которые я создаю</h2>
       </div>
       <div class="content-section__body">
         <p class="large-text">Сайты организаций и специалистов, клубный сайт, приглашение и онлайн-визитка. Стоимость указана для аналогичных форматов; сложные проекты рассчитываются индивидуально.</p>
         <div class="work-carousel" data-work-carousel role="region" aria-label="Карусель проектов">
-  <div class="work-viewport" id="projects-track" tabindex="0" aria-label="Примеры работ, используйте стрелки для прокрутки">
+  <div class="work-stage">
+    <svg class="work-mask work-mask--top" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V50C1440 50 1200 100 720 100C240 100 0 50 0 50V0Z"/></svg>
+    <svg class="work-mask work-mask--bottom" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100H1440V50C1440 50 1200 0 720 0C240 0 0 50 0 50V100Z"/></svg>
+    <div class="work-viewport" id="projects-track" tabindex="0" aria-label="Примеры работ, используйте стрелки для прокрутки">
     <div class="work-track">
       <a class="work-slide" href="https://fambmw.ru/" target="_blank" rel="noopener">
-        <div class="work-image"><img src="../assets/project-fam.jpg" alt="Обложка FAM" width="800" height="500" loading="lazy" draggable="false"></div>
+        <div class="work-image"><img src="../assets/project-fam.jpg" alt="Скриншот главной страницы FAM BMW-клуба" width="800" height="500" loading="lazy" draggable="false"></div>
         <div class="work-caption"><h3>FAM — BMW-клуб</h3><p>Клубные встречи, новости и сообщество BMW.</p><div class="work-meta"><strong>По задаче</strong><span aria-hidden="true">Открыть ↗</span></div></div>
       </a>
       <a class="work-slide" href="https://www.wingchunspb.ru/" target="_blank" rel="noopener">
@@ -127,6 +130,7 @@
         <div class="work-caption"><h3>Онлайн-визитка Бобры</h3><p>Контакты и ссылки на одной странице.</p><div class="work-meta"><strong>1 000 ₽</strong><span aria-hidden="true">Открыть ↗</span></div></div>
       </a>
     </div>
+  </div>
   </div>
   <div class="work-controls" hidden>
     <button type="button" data-work-step="-1" aria-label="Предыдущий проект" aria-controls="projects-track">←</button>
