@@ -65,3 +65,35 @@
  .work-caption {padding:12px 5px 0;}
  .portfolio-home .portfolio-main {padding-bottom:2rem;}
 }
+
+/* Portrait proportions of the Bespoke reference, scaled down for a compact portfolio. */
+.work-carousel {
+  --work-slide-width:clamp(218px,19vw,260px);
+  --work-image-height:calc(var(--work-slide-width) * 1.6);
+  --work-mask-height:clamp(38px,4.5vw,72px);
+  --work-gap:14px;
+}
+.portfolio-home #websites {padding:clamp(1.75rem,3.4vw,3rem) 0;}
+.portfolio-home #websites .portfolio-gallery-head {margin-bottom:.5rem;}
+.portfolio-home #websites .portfolio-gallery-head h2 {font-size:clamp(1.7rem,3vw,2.8rem);}
+.portfolio-home #websites .portfolio-gallery-head .section-number {margin-bottom:.35rem;}
+.work-lead {margin-bottom:.85rem;}
+.work-image {border-radius:14px;}
+.work-image img {object-fit:cover;object-position:center top;}
+.work-caption {padding:8px 3px 0;gap:4px;}
+.work-caption h3 {font-size:1rem;line-height:1.3;}
+.work-caption p {font-size:.8rem;line-height:1.4;}
+.work-meta {padding-top:5px;font-size:.72rem;}
+.work-meta strong {font-size:.85rem;}
+.work-controls,.portfolio-home #websites .work-controls {margin-top:6px;}
+#projects.content-section {gap:.65rem;padding-top:clamp(1.75rem,3.4vw,3rem);}
+#projects .content-section__body {gap:.75rem;}
+@media(max-width:760px) {
+ .work-carousel {--work-slide-width:clamp(152px,48vw,210px);--work-image-height:calc(var(--work-slide-width) * 1.333333);--work-mask-height:clamp(24px,8vw,42px);--work-gap:10px;}
+ .work-caption {padding:7px 2px 0;}
+ .work-caption h3 {font-size:.9rem;}
+ .work-caption p {font-size:.76rem;}
+ .work-meta {gap:4px;font-size:.68rem;}
+ .work-meta strong {font-size:.78rem;}
+ .portfolio-home #websites {padding:1.5rem 0 2rem;}
+}

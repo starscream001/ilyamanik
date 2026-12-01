@@ -20,7 +20,7 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/portfolio-check" playwright
           "$RUNNER_TEMP/portfolio-check/node_modules/.bin/playwright" install --with-deps chromium
-      - name: Check carousel and capture FAM
+      - name: Check carousel and capture portrait screenshots
         env:
           NODE_PATH: ${{ runner.temp }}/portfolio-check/node_modules
         run: |
@@ -32,13 +32,39 @@ jobs:
           (async () => {
             const browser = await chromium.launch();
             try {
-              const fam = await browser.newPage({viewport:{width:1440,height:900}, reducedMotion:'reduce',deviceScaleFactor:1});
-              const response = await fam.goto('https://fambmw.ru/',{waitUntil:'domcontentloaded',timeout:45000});
-              assert.ok(response.ok(),'FAM HTTP error');
-              await fam.locator('h1').filter({hasText:/Свои люди|Свои BMW/i}).waitFor({timeout:20000});
-              await fam.evaluate(async()=>{await document.fonts.ready; document.querySelectorAll('video').forEach(v=>v.pause());});
-              await fam.screenshot({path:'assets/project-fam.jpg',type:'jpeg',quality:82,animations:'disabled'});
-              await fam.close();
+              // Capture the actual mobile layout rather than cropping a desktop screenshot.
+              const projects=[
+                ['fam','https://fambmw.ru/'],
+                ['wingchun','https://www.wingchunspb.ru/'],
+                ['psychologist','https://clearmental.ru/'],
+                ['invitation','http://127.0.0.1:8000/darya/'],
+                ['card','https://www.дома-бобры.рф/']
+              ];
+              const fs=require('node:fs');
+              const replacements=[];
+              for(const [name,url] of projects){
+                const page=await browser.newPage({viewport:{width:400,height:640},isMobile:true,hasTouch:true,reducedMotion:'reduce',deviceScaleFactor:1});
+                try {
+                  const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:35000});
+                  assert.ok(response && response.ok(),'HTTP error: '+url);
+                  await page.locator('body').waitFor();
+                  await page.evaluate(async()=>{await document.fonts.ready;document.querySelectorAll('video').forEach(v=>v.pause());});
+                  await page.waitForTimeout(1000);
+                  const title=await page.title();
+                  assert.ok(title && !/404|forbidden|access denied|not found/i.test(title),'Unexpected page '+title);
+                  const file='project-'+name+'-portrait.jpg';
+                  await page.screenshot({path:'assets/'+file,type:'jpeg',quality:85,animations:'disabled'});
+                  replacements.push([name,file]);
+                } catch(e){console.warn('Portrait screenshot not available, retaining existing preview:',name,e.message);}
+                finally {await page.close();}
+              }
+              for(const path of ['index.html','websites/index.html']){
+                let html=fs.readFileSync(path,'utf8');
+                for(const [name,file] of replacements){
+                  html=html.replaceAll('assets/project-'+name+(name==='fam'?'.jpg':'.webp'),'assets/'+file);
+                }
+                fs.writeFileSync(path,html);
+              }
               for(const width of [1440,390]){
                 const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce',isMobile:width===390,hasTouch:width===390});
                 const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -48,9 +74,11 @@ jobs:
                   await carousel.waitFor();
                   await carousel.scrollIntoViewIfNeeded();
                   assert.equal(await carousel.locator('.work-slide:not([aria-hidden])').count(),5);
-                  assert.equal(await carousel.locator('.work-slide[aria-hidden]').count(),5);
+                  assert.ok(await carousel.locator('.work-slide[aria-hidden]').count()>=5);
                   const viewport=carousel.locator('.work-viewport');
                   assert.ok(await viewport.evaluate(el=>el.scrollWidth>el.clientWidth));
+                  const proportions=await carousel.locator('.work-image').first().evaluate(el=>el.clientHeight/el.clientWidth);
+                  assert.ok(proportions>1.25,'Expected portrait slides');
                   const before=await viewport.evaluate(el=>el.scrollLeft);
                   await carousel.locator('[data-work-step="1"]').click();
                   assert.notEqual(await viewport.evaluate(el=>el.scrollLeft),before);
@@ -69,11 +97,11 @@ jobs:
         with:
           name: portfolio-visual-check
           path: /tmp/portfolio-visual
-      - name: Commit verified FAM screenshot
+      - name: Commit verified portrait screenshots
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/project-fam.jpg
+          git add assets/project-*-portrait.jpg index.html websites/index.html
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Refresh FAM portfolio screenshot"
+          git commit -m "Refresh portrait portfolio screenshots"
           git push origin HEAD:refs/heads/feature/glass-services

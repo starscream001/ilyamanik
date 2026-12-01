@@ -5,12 +5,13 @@
     const viewport=root.querySelector('.work-viewport'), track=root.querySelector('.work-track'), controls=root.querySelector('.work-controls'), pause=root.querySelector('[data-work-pause]');
     const originals=Array.from(track.children);
     if(originals.length<2) return;
-    const copies=originals.map(el=>{const clone=el.cloneNode(true);clone.setAttribute('aria-hidden','true');clone.tabIndex=-1;track.append(clone);return clone;});
+    const appendCopies=()=>originals.map(el=>{const clone=el.cloneNode(true);clone.setAttribute('aria-hidden','true');clone.tabIndex=-1;track.append(clone);return clone;});
+    const copies=appendCopies();
     root.classList.add('is-enhanced');controls.hidden=false;
     let period=0, x=0, velocity=0, lastFrame=0, dragging=false, pointer=null, sx=0, sy=0, previousX=0, previousT=0, draggedAt=-Infinity, userPaused=false, hovering=false, focused=false, visible=true, holdUntil=0;
     const normalize=()=>{if(period>0)x=((x%period)+period)%period;};
     const render=()=>{normalize();viewport.scrollLeft=x;};
-    const measure=()=>{const old=period;period=copies[0].offsetLeft-originals[0].offsetLeft;if(old>0&&period>0)x=x/old*period;render();};
+    const measure=()=>{const old=period;period=copies[0].offsetLeft-originals[0].offsetLeft;if(old>0&&period>0)x=x/old*period;if(period>0){while(track.scrollWidth<period+viewport.clientWidth+2)appendCopies();}render();};
     // Measure actual distance between original and clone, including the gap.
     new ResizeObserver(measure).observe(viewport);measure();
     const step=direction=>{velocity=0;x+=direction*(originals[1].offsetLeft-originals[0].offsetLeft);holdUntil=performance.now()+3500;render();};
